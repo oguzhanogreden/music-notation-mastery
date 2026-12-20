@@ -2,6 +2,11 @@
 
 DECK_NAME = "Music Notation Mastery"
 DECK_ID = 1715014201
+# A note this many ledger lines or more above the treble staff is written 8va,
+# and one as far below the bass staff 8vb. Ledger lines between the staves stay.
+# Up to and including 3 ledger lines are read directly (a piano teacher's
+# guidance), so octave signs start at 4.
+OTTAVA_MIN_LEDGER_LINES = 4
 # Keep these IDs and note GUID inputs stable across rebuilds.
 CLEFS = {
     "treble": {

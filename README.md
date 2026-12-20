@@ -30,6 +30,18 @@ scientific pitch name (middle C is C4), clef, and a piano graphic highlighting t
 exact key on an 88-key keyboard with a larger close-up. The answer also plays
 a three-second piano MP3, with Anki’s replay control. Focus on the letter first;
 the octave is included as a reference. There are no accidentals or time signatures.
+
+Notes far outside the grand staff are written the way a player meets them: with
+an octave sign instead of many ledger lines. A note that would need
+`OTTAVA_MIN_LEDGER_LINES` (currently 4) or more ledger lines above the treble
+staff is written an octave lower under an 8va mark; one that far below the bass
+staff is written an octave higher under 8vb. Ledger lines between the staves are
+kept, since there a player changes clef rather than using an octave sign. In the
+current range this marks four bass cards with 8vb: C1, D1, E1 and F1, drawn
+where C2–F2 sit. No treble note reaches 8va (C6 needs two ledger lines). The
+MusicXML keeps the sounding pitch, so the answer still names C1–F1. Change the
+threshold in `src/music_notation_mastery/content/note_names.py` and the
+expectations in `tests/test_notation.py`; note GUIDs do not change.
 ## Build
 
 Install uv and Node.js 22 or newer (with npm), then run from this directory:
